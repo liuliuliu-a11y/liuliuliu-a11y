@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>储热蒸汽系统测算</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="input-panel" aria-labelledby="input-title">
+        <div class="section-kicker">Sheet2 测算模型</div>
+        <h1 id="input-title">储热蒸汽系统测算</h1>
+        <p class="summary">
+          输入关键参数后实时计算价格合计、单价和本体占地尺寸。中间物料逻辑已按
+          <span>计算表.xlsx</span> 内置。
+        </p>
+
+        <form class="input-grid" id="estimate-form" novalidate>
+          <label class="field">
+            <span>加热功率 <small>kW</small></span>
+            <span class="control-wrap">
+              <input
+                id="heatingPowerKw"
+                name="heatingPowerKw"
+                type="number"
+                min="0"
+                step="1"
+                value="7500"
+                inputmode="decimal"
+              />
+              <em>kW</em>
+            </span>
+          </label>
+
+          <label class="field">
+            <span>加热组数 <small>组</small></span>
+            <span class="control-wrap">
+              <input
+                id="heatingGroups"
+                name="heatingGroups"
+                type="number"
+                min="0"
+                step="1"
+                value="2"
+                inputmode="numeric"
+              />
+              <em>组</em>
+            </span>
+          </label>
+
+          <label class="field">
+            <span>储热量 <small>kWh</small></span>
+            <span class="control-wrap">
+              <input
+                id="storageKwh"
+                name="storageKwh"
+                type="number"
+                min="0"
+                step="1"
+                value="60000"
+                inputmode="decimal"
+              />
+              <em>kWh</em>
+            </span>
+          </label>
+
+          <label class="field">
+            <span>蒸汽需求 <small>t/h</small></span>
+            <span class="control-wrap">
+              <input
+                id="steamDemandTph"
+                name="steamDemandTph"
+                type="number"
+                min="0"
+                step="0.1"
+                value="5"
+                inputmode="decimal"
+              />
+              <em>t/h</em>
+            </span>
+          </label>
+
+          <label class="field field-wide">
+            <span>安装高度 <small>m</small></span>
+            <span class="control-wrap">
+              <input
+                id="installHeightM"
+                name="installHeightM"
+                type="number"
+                min="1.01"
+                step="0.1"
+                value="6"
+                inputmode="decimal"
+              />
+              <em>m</em>
+            </span>
+          </label>
+        </form>
+
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="result-panel" aria-labelledby="result-title">
+        <div class="result-heading">
+          <div>
+            <div class="section-kicker">即时结果</div>
+            <h2 id="result-title">测算输出</h2>
+          </div>
+          <button class="ghost-button" type="button" id="reset-button">恢复示例值</button>
+        </div>
+
+        <div class="result-grid" id="result-grid">
+          <article class="metric metric-primary">
+            <span>价格合计</span>
+            <strong id="totalPrice">--</strong>
+          </article>
+          <article class="metric">
+            <span>按功率单价</span>
+            <strong id="unitPricePerKw">--</strong>
+          </article>
+          <article class="metric">
+            <span>按储热量单价</span>
+            <strong id="unitPricePerKwh">--</strong>
+          </article>
+          <article class="metric">
+            <span>本体占地面积</span>
+            <strong id="bodyArea">--</strong>
+          </article>
+          <article class="metric">
+            <span>长</span>
+            <strong id="length">--</strong>
+          </article>
+          <article class="metric">
+            <span>宽</span>
+            <strong id="width">--</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./calculator.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
